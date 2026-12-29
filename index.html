@@ -74,6 +74,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chip{flex:0 0 auto;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);white-space:nowrap;cursor:pointer;font:inherit}
 .chip.on{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:#111;font-weight:600}
 .chip.clr{border-color:var(--red);color:#ff8a7d}
+.chips.dates{gap:6px;margin:0;padding:2px 0 8px}
+.chips.dates .chip{flex:1 1 auto;font-size:.9em;padding:0 7px}
+@media(min-width:768px){.chips.dates .chip{flex:0 0 auto;padding:0 15px}}
 .filters .more{display:grid;gap:10px}
 .dayhead{grid-column:1/-1;margin:10px 0 -4px;font:600 .8rem/1.2 'Josefin Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .dayhead:first-child{margin-top:0}
@@ -125,7 +128,8 @@ body.locked{overflow:hidden}
 </header>
 <div class="owner" id="ownerBar" style="gap:8px"><button class="btn" id="bandBtn" style="white-space:nowrap;flex-shrink:0;padding:0 20px">Bands and Musicians</button><button class="btn" id="venBtn">Venues</button><button class="btn solid" id="addBtn" hidden>+ Add show</button></div>
 <div class="topbar"><input id="q" type="search" placeholder="Search band, venue or town" aria-label="Search" enterkeyhint="search"><button class="btn fbtn" id="filtBtn" type="button" aria-expanded="false" aria-controls="filters">Filters<span class="fcount" id="fcount" hidden></span></button></div>
-<div class="chips" id="chips"><button class="chip" data-q="today" type="button">Today</button><button class="chip" data-q="tomorrow" type="button">Tomorrow</button><button class="chip" data-q="five" type="button">Next 5 Days</button><button class="chip" id="allDates" type="button">All Dates</button><button class="chip" id="nearBtn" type="button">Jazz Near Me</button><button class="chip" id="jamNearBtn" type="button">Jazz Jams Near Me</button><button class="chip clr" id="clear2" type="button" hidden>Clear filters</button></div>
+<div class="chips dates" id="chips"><button class="chip" id="allDates" type="button">All Dates</button><button class="chip" data-q="today" type="button">Today</button><button class="chip" data-q="tomorrow" type="button">Tomorrow</button><button class="chip" data-q="five" type="button">Next 5 Days</button></div>
+<div class="chips"><button class="chip" id="nearBtn" type="button">Jazz Near Me</button><button class="chip" id="jamNearBtn" type="button">Jazz Jams Near Me</button><button class="chip clr" id="clear2" type="button" hidden>Clear filters</button></div>
 <div class="near" id="nearBox" hidden style="margin-bottom:14px"><div class="row"><div><label for="pc">Your postcode</label><input id="pc" placeholder="e.g. KT8 9AA or KT8" autocomplete="postal-code" autocapitalize="characters" enterkeyhint="search"></div><div><label for="rad">Distance</label><select id="rad"><option value="10">Within 10 miles</option><option value="25" selected>Within 25 miles</option><option value="50">Within 50 miles</option><option value="100">Within 100 miles</option></select></div></div><div class="quick" style="margin-top:10px"><button class="btn solid" id="pcGo" type="button">Find jazz near me</button><button class="btn" id="geoBtn" type="button">Use my current location</button></div><p class="note" id="nearMsg" style="margin:8px 0 0"></p></div>
 <section class="filters" id="filters">
 <div class="row">
